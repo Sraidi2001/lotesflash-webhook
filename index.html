@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Tasacion Antiguedades</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="lotesflash-antiguedades">
+        <div class="form-card">
+            <div class="form-header">
+                <h2>🏺 Solicita Tasacion Gratuita de tus Antiguedades</h2>
+                <p>Completa el formulario y recibe valoracion profesional en 24h</p>
+            </div>
+
+            <form id="tasacion-antiguedades-form">
+                <!-- PROGRESS INDICATOR -->
+                <div class="progress-container">
+                    <div class="progress-step active" data-step="1">
+                        <div class="progress-number">1</div>
+                        <span class="progress-label">Tipo</span>
+                    </div>
+                    <span class="progress-arrow" id="arrow-1">→</span>
+                    <div class="progress-step" data-step="2">
+                        <div class="progress-number">2</div>
+                        <span class="progress-label">Ubicacion</span>
+                    </div>
+                    <span class="progress-arrow" id="arrow-2">→</span>
+                    <div class="progress-step" data-step="3">
+                        <div class="progress-number">3</div>
+                        <span class="progress-label">Contacto</span>
+                    </div>
+                </div>
+
+                <!-- PASO 1: Tipo de Antiguedades -->
+                <div class="form-step active" data-step="1">
+                    <h3 class="step-title">¿Que desea vender?</h3>
+                    <p style="color: var(--text-gray); margin-bottom: 15px;">Seleccione todas las categorias que correspondan</p>
+
+                    <div class="checkbox-grid">
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="tipo[]" value="muebles">
+                            <div class="checkbox-label">
+                                <strong>Muebles Antiguos</strong>
+                                <small>Bargueños, cómodas, mesas...</small>
+                            </div>
+                        </label>
+
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="tipo[]" value="plateria">
+                            <div class="checkbox-label">
+                                <strong>Platería y Porcelana</strong>
+                                <small>Juegos de té, cubiertos...</small>
+                            </div>
+                        </label>
+
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="tipo[]" value="arte-religioso">
+                            <div class="checkbox-label">
+                                <strong>Arte Religioso</strong>
+                                <small>Tallas, crucifijos...</small>
+                            </div>
+                        </label>
+
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="tipo[]" value="cuadros">
+                            <div class="checkbox-label">
+                                <strong>Cuadros y Pinturas</strong>
+                                <small>Óleos, acuarelas...</small>
+                            </div>
+                        </label>
+
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="tipo[]" value="decorativos">
+                            <div class="checkbox-label">
+                                <strong>Objetos Decorativos</strong>
+                                <small>Lámparas, espejos...</small>
+                            </div>
+                        </label>
+
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="tipo[]" value="libros">
+                            <div class="checkbox-label">
+                                <strong>Libros Antiguos</strong>
+                                <small>Primeras ediciones...</small>
+                            </div>
+                        </label>
+
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="tipo[]" value="lote-completo">
+                            <div class="checkbox-label">
+                                <strong>Lote Completo</strong>
+                                <small>Vaciado de piso</small>
+                            </div>
+                        </label>
+
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="tipo[]" value="otro">
+                            <div class="checkbox-label">
+                                <strong>Otro</strong>
+                                <small>Especificar después</small>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-primary" onclick="nextStep(2)">
+                            Siguiente →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PASO 2: Ubicacion (antes era paso 3) -->
+                <div class="form-step" data-step="2">
+                    <h3 class="step-title">¿Donde estan las Antiguedades?</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="codigo-postal">Codigo Postal *</label>
+                            <input type="text" id="codigo-postal" name="codigo_postal" required pattern="[0-9]{5}" placeholder="08001">
+                            <small>Codigo postal de Barcelona</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="barrio">Barrio / Distrito</label>
+                            <select id="barrio" name="barrio">
+                                <option value="">Seleccione...</option>
+                                <option value="ciutat-vella">Ciutat Vella</option>
+                                <option value="eixample">Eixample</option>
+                                <option value="gracia">Gràcia</option>
+                                <option value="sarria">Sarrià-Sant Gervasi</option>
+                                <option value="les-corts">Les Corts</option>
+                                <option value="sants">Sants-Montjuïc</option>
+                                <option value="sant-andreu">Sant Andreu</option>
+                                <option value="horta">Horta-Guinardó</option>
+                                <option value="nou-barris">Nou Barris</option>
+                                <option value="sant-marti">Sant Martí</option>
+                                <option value="otro">Otro (fuera Barcelona)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Cuando necesita la tasacion?</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="urgencia" value="urgente" checked>
+                                <span>🚀 Urgente (24-48h)</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="urgencia" value="esta-semana">
+                                <span>📅 Esta Semana</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="urgencia" value="sin-prisa">
+                                <span>⏰ Sin Prisa</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(1)">← Anterior</button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(3)">Siguiente →</button>
+                    </div>
+                </div>
+
+                <!-- PASO 3: Contacto -->
+                <div class="form-step" data-step="3">
+                    <h3 class="step-title">Datos de Contacto</h3>
+
+                    <!-- رسالة بديلة عن رفع الصور -->
+                    <div class="form-group info-box">
+                        <p>📸 <strong>Para una tasación más precisa:</strong><br>
+                        Por favor, envíanos fotos de tus antigüedades por <strong>WhatsApp al +34 612 345 678</strong> o por email a <strong>contacto@lotesflash.com</strong> después de enviar este formulario.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="telefono">Telefono / WhatsApp *</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="612345678" required>
+                            <small>9 dígitos sin espacios</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="horario-contacto">Mejor Horario para Contactarle</label>
+                        <select id="horario-contacto" name="horario_contacto">
+                            <option value="manana">Mañanas (10:00-14:00)</option>
+                            <option value="tarde">Tardes (17:00-20:00)</option>
+                            <option value="indiferente">Indiferente</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descripcion">Descripción de las piezas (opcional)</label>
+                        <textarea id="descripcion" name="descripcion" rows="3" placeholder="Ej: Bargueño del siglo XVIII, herencia familiar..."></textarea>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="privacidad" required>
+                            <span>Acepto la <a href="https://lotesflash.com/politica-de-privacidad/" target="_blank">política de privacidad</a> *</span>
+                        </label>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" name="comunicaciones">
+                            <span>Quiero recibir ofertas de LotesFlash</span>
+                        </label>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep(2)">← Anterior</button>
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            ✓ Solicitar Tasacion Gratis
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="form-security">
+                🔒 Tus datos están protegidos. No los compartimos con terceros.
+            </div>
+        </div>
+    </div>
+
+<script>
+// ==========================
+// SHIM anti-timing para gtag
+// ==========================
+window.dataLayer = window.dataLayer || [];
+if (typeof window.gtag !== 'function') {
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+}
+
+function trackLeadGA4() {
+  try {
+    gtag('event', 'antiguedades_lead', {
+      send_to: 'G-TN5JX16CEK',
+      debug_mode: true,
+      event_category: 'Formulario',
+      event_label: 'Tasacion Antiguedades Completada',
+      value: 1
+    });
+    console.log('✅ GA4: evento antiguedades_lead enviado');
+  } catch (e) {
+    console.warn('⚠️ No se pudo disparar gtag (GA4)', e);
+  }
+  window.dataLayer.push({ event: 'antiguedades_lead' });
+}
+
+let currentStep = 1;
+
+function nextStep(step) {
+    if (!validateStep(currentStep)) return;
+
+    document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.remove('active');
+    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.add('completed');
+    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.remove('active');
+
+    if (currentStep < 3) {
+        document.getElementById(`arrow-${currentStep}`).classList.add('active');
+    }
+
+    document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
+    document.querySelector(`.progress-step[data-step="${step}"]`).classList.add('active');
+
+    currentStep = step;
+    document.querySelector('.lotesflash-antiguedades').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function prevStep(step) {
+    document.querySelector(`.form-step[data-step="${currentStep}"]`).classList.remove('active');
+    document.querySelector(`.progress-step[data-step="${currentStep}"]`).classList.remove('active');
+
+    if (step < 3) {
+        document.getElementById(`arrow-${step}`).classList.remove('active');
+    }
+
+    document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
+    document.querySelector(`.progress-step[data-step="${step}"]`).classList.add('active');
+
+    currentStep = step;
+    document.querySelector('.lotesflash-antiguedades').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function validateStep(step) {
+    const stepElement = document.querySelector(`.form-step[data-step="${step}"]`);
+    let isValid = true;
+
+    if (step === 1) {
+        const checkboxes = document.querySelectorAll('input[name="tipo[]"]:checked');
+        if (checkboxes.length === 0) {
+            alert('Por favor, seleccione al menos una categoría de antigüedades.');
+            return false;
+        }
+    }
+
+    const requiredFields = stepElement.querySelectorAll('[required]');
+    requiredFields.forEach(field => {
+        field.style.borderColor = '';
+
+        if (field.type === 'checkbox' && !field.checked) {
+            field.style.borderColor = '#e74c3c';
+            isValid = false;
+        } else if (field.type !== 'checkbox' && !field.value.trim()) {
+            field.style.borderColor = '#e74c3c';
+            isValid = false;
+        }
+
+        if (field.id === 'codigo-postal' && field.value) {
+            if (!/^[0-9]{5}$/.test(field.value)) {
+                field.style.borderColor = '#e74c3c';
+                alert('Código postal debe tener 5 dígitos.');
+                isValid = false;
+            }
+        }
+
+        if (field.id === 'telefono' && field.value) {
+            const cleanPhone = field.value.replace(/\D/g, '');
+            if (cleanPhone.length !== 9) {
+                field.style.borderColor = '#e74c3c';
+                alert('El teléfono debe tener 9 dígitos.');
+                isValid = false;
+            } else {
+                field.value = cleanPhone;
+            }
+        }
+    });
+
+    if (!isValid) {
+        alert('Por favor, completa todos los campos requeridos.');
+    }
+    return isValid;
+}
+
+document.getElementById('telefono').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.length > 9) value = value.slice(0, 9);
+    e.target.value = value;
+});
+
+document.getElementById('tasacion-antiguedades-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!validateStep(3)) return;
+
+    const data = {};
+    const tipos = Array.from(document.querySelectorAll('input[name="tipo[]"]:checked')).map(cb => cb.value);
+    data.tipos = tipos.join(', ');
+
+    const form = e.target;
+    ['nombre', 'telefono', 'email', 'codigo_postal', 'barrio', 'urgencia', 'horario_contacto', 'descripcion'].forEach(name => {
+        const el = form.querySelector(`[name="${name}"]`);
+        data[name] = el ? el.value : '';
+    });
+
+    const submitBtn = document.querySelector('.btn-submit');
+    submitBtn.innerHTML = '⏳ Enviando...';
+    submitBtn.disabled = true;
+
+    // ⚠️ Reemplaza TU_SCRIPT_ID_AQUI con tu ID real de Google Apps Script
+    const scriptURL = 'https://script.google.com/macros/s/TU_SCRIPT_ID_AQUI/exec';
+
+    fetch(scriptURL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    })
+    .then(() => {
+        trackLeadGA4();
+        setTimeout(() => mostrarExito(data), 300);
+    })
+    .catch(() => {
+        trackLeadGA4();
+        setTimeout(() => mostrarExito(data), 300);
+    });
+});
+
+function mostrarExito(data) {
+    const formCard = document.querySelector('.form-card');
+    formCard.innerHTML = `
+        <div class="success-message">
+            <div class="success-icon">✓</div>
+            <h2>¡Solicitud Recibida!</h2>
+            <p>Gracias <strong>${data.nombre}</strong>, hemos recibido tu solicitud de tasación.</p>
+            <p>Te contactaremos en las próximas <strong style="color: #27ae60;">24 horas</strong> al <strong>${data.telefono}</strong>.</p>
+
+            <div class="success-summary">
+                <h3>Resumen de tu solicitud:</h3>
+                <ul>
+                    <li><strong>Tipos de antigüedades:</strong> ${data.tipos || 'No especificado'}</li>
+                    <li><strong>Ubicación:</strong> ${data.codigo_postal} ${data.barrio ? '- ' + data.barrio : ''}</li>
+                    <li><strong>Urgencia:</strong> ${data.urgencia}</li>
+                    <li><strong>Contacto:</strong> ${data.telefono} / ${data.email}</li>
+                    ${data.descripcion ? `<li><strong>Descripción:</strong> ${data.descripcion}</li>` : ''}
+                </ul>
+            </div>
+
+            <div class="reference-number">
+                Número de referencia: <strong>#ANT-${Date.now().toString().slice(-6)}</strong>
+            </div>
+
+            <div class="success-note" style="background:#e8f4f8; padding:12px; border-radius:8px; margin-top:20px; font-size:0.95em;">
+                📸 <strong>No olvides:</strong> Envíanos fotos por WhatsApp al <strong>+34 612 345 678</strong> o a <strong>contacto@lotesflash.com</strong> para una valoración más precisa.
+            </div>
+
+            <p style="margin-top: 25px; color: #27ae60; font-weight: 600;">
+                📞 ¿Tienes prisa? Llámanos: <a href="tel:+34931977748" style="color: #27ae60;">93 197 77 48</a>
+            </p>
+        </div>
+    `;
+}
+</script>
+
+<style>
+/* إضافة نمط بسيط لرسالة الصور */
+.info-box {
+    background: #f0f9ff;
+    border-left: 4px solid #3498db;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 0.95em;
+}
+</style>
+</body>
+</html>
